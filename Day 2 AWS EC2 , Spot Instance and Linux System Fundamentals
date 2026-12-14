@@ -90,6 +90,8 @@ To create a spot instance follow the following steps:
     -selet spot instance option
   5.Click Launch Instance.
 
+## Linux Commands
+
 -Connect the instance to git using ssh by copying the ssh command of the instance .
 -update or refresh the server using te command :
     sudo apt update
@@ -99,6 +101,49 @@ To create a spot instance follow the following steps:
     - ls -a->lists all the hidden files.
     - ls -la
     -cd .ssh -> go into ssh directory.
-    
+        perform the following in ssh directory:
+        -ls
+        -ls -l authorized_keys
+        -cat authorized_keys
+        -cd..
+        here te authorized_keys is the public key of the ubuntu server of the EC2 instance
+        out laptop or device is the source which is a private key.
+    -man : it is command to check the manual of the particular command or attribute.
+        EX: man ls
+    - sudo -i : to change to the root user.
+        $: current user , #: root user , ~: home directory of the user
+        for the root user the home directory is root
+    perform the following in he root user:
+    - pwd, cd .. , ls 
+    - cd tmp ,ls,cd..
+    - cd bin , ls , ls | grep echo (| : it is used to give more than 1 command at a time to filter out the outputs 
+
+- ways to creat a file:
+    1. touch <filename> : crates a empty file (EX: touch devsecops.txt).
+    2.nano <filename> : directly creates a file with some contents in it.
+    3. cat > <filename> 
+    4.echo "hello" > <filename> 
+- mkdir <directoryname>: to create a directory
+
+-> Ex: drwxr--xr-x
+ here d: directory 
+    rwx : user permissions
+    r-x : group permissions
+    r-x : others permissions 
+
+-> Notations 
+    -Symbolic : > targes: u (user) , g (group) , o (others).
+                > operators : + (add permission) , - (remove permission) , = (set exactly that permission only)
+                > permissions : r (read) , w (write) , x (execute).
+    - Octal : values are given such as read=4,write=2,execute=1.
+
+    Ex: > chmod u-x Intern : removes the execute permission for the user
+        > chmod g+x Intern : add the execute permission to the group.
+        > chmod o=w Interns : sets exactly only the write permission to the others.
+        > chmod 755 Intern : 7= 4+2+1(rwx) , 5=4+1(r-x)
+
+
+
+
   
 
