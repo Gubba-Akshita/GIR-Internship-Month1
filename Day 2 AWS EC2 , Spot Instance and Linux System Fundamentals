@@ -1,0 +1,104 @@
+# Day 2 AWS EC2 , Spot Instance and Linux System Fundamentals
+
+## AWS EC2
+
+###What is EC2?
+It is a service provided by AWS that allows us to create and use virtual computers (servers) in the cloud.
+
+### 1. Log in to AWS Management Console
+
+    1. Sign in to AWS account.
+    2. Search for EC2 .
+    3. Open the EC2 dashboard.
+
+---
+
+### 2. Launch an EC2 instance
+
+    1. In the EC2 dashboard, select Instances.
+    2. Click Launch instances.
+    3. Before launching the instance ensure to follow the following steps:
+      -Name	Instance    
+      -AMI   -Ubuntu   
+      -Instance type	- t3.micro, (if eligible in free tier).  
+      -Key pair	- Create new key pair(If u don't have one otherwise select the existing one).  
+      -Key pair name	- key.  
+      -Private key format	-.pem.  
+    4. Keep Remaining settings to be default.  
+    5. Click launch instance.
+    6. Wait until the instance state becomes running and the checks are passed whiis 3/3.
+
+### We have successfully created our EC2 virtual Machine.
+---
+
+### 3. Connect to EC2 using SSH
+
+    1. Our downloaded .pem key will be present in downloads folder in our file, so go to downloads and Right click , select more options and select open with git bash.
+    2. Copy the ssh key and paste it in the git.
+    3. The first time, you'll see a message asking whether you trust the host. Type: yes.
+    4. If everything works and if u see no error theen it means that we sucsesfully connected the git to our instance.
+---
+
+Use SSH to connect:
+
+```bash
+ssh -i "key.pem" ubuntu@YOUR_PUBLIC_IP
+```
+
+## Core Pricing Models
+there are 4 types of pricing models:
+
+1. On-Demand:
+  -once an instance is alloted to you the AWS will not interrupt it or re-claim it until you finish the use of it.
+  -no long-term commitment.
+  -pay for what you use means that we should pay for the sevices we used it for.
+  -the price will be per hour.
+  -based on the instance type the price varies.
+  high price.
+  -no discount
+
+2. Spot Instance:
+  -the un-utilized insance available are alloted to you.
+  -depends on the instance type.
+  -when the demand is hifh and i creat a spot instance the AWS will take ir back with a 2 minute otice for you to stop or terminate the instance.
+  -as umused instances are allotes the price is less.
+  -upto 90% discount
+
+3. Reserved Instances:
+  -we reserve the instance before only i.e. pre-booking of he instances.
+  -there is a 1-3 years of commitment
+  -Upfront payment methond: before only we have to pay i.e. prepaid model.
+  -based on instance type the price varies.
+  -upto 72% discount.
+
+4. Savings Plan:
+  -it is used on hourly basis.
+  -instance type is not mattered, credits are needed.
+  -upto 72% discount.
+
+## Steps to create a Spot Instance:
+To create a spot instance follow the following steps:
+
+  1.Open EC2.
+  2.Click Launch Instances
+  3. do the following changes:
+    -name -Spot Instance
+    -select ubuntu server
+    -select a existing key pair or creat a key-pair if required.
+    -Storage=20
+  4. In Advances settings:
+    -selet spot instance option
+  5.Click Launch Instance.
+
+-Connect the instance to git using ssh by copying the ssh command of the instance .
+-update or refresh the server using te command :
+    sudo apt update
+-you can perform the folling comands:
+    -pwd-> to know in which directory we are in.
+    -ls-> to know what files are there.
+    - ls -a->lists all the hidden files.
+    - ls -la
+    -cd .ssh -> go into ssh directory.
+    
+  
+
