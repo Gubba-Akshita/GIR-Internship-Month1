@@ -1,0 +1,160 @@
+# Day 5: Creating and Configuring a Virtual Private Cloud (VPC) Using AWS Management Console
+
+**Name:** G. Akshita
+**Roll Number:** STU-00080
+
+---
+
+##  Abstract
+
+In this practical, I set up a Virtual Private Cloud (VPC) using the AWS Management Console. A VPC works like a private, isolated network inside the AWS Cloud, so you can launch and manage your resources securely.
+
+I started by creating a VPC with a suitable IP address range. Next, I created an Internet Gateway and attached it to the VPC so the network could reach the internet. I then divided the network into smaller sections by configuring subnets. After that, I created a Route Table and added a route that sends internet-bound traffic through the Internet Gateway.
+
+Once the networking was ready, I launched an Amazon EC2 instance inside the VPC and subnet I had configured. To confirm everything worked, I connected to the instance over SSH and checked that the network was reachable.
+
+---
+
+## Introduction to Amazon VPC
+
+Amazon Virtual Private Cloud (Amazon VPC) is a networking service that lets you create a logically isolated virtual network within the AWS Cloud. It gives you control over IP address ranges, subnets, route tables, and network gateways, and allows you to launch AWS resources such as EC2 instances inside a customized virtual network.
+
+### Main Purposes of VPC
+- Create an isolated network environment
+- Manage private IP address ranges
+- Divide a network into multiple subnets
+- Control incoming and outgoing network traffic
+- Provide internet connectivity through an Internet Gateway
+- Improve network security and resource management
+
+---
+
+##  Important VPC Components
+
+| Component | Description |
+| --- | --- |
+| CIDR Block | Defines the IP address range allocated to a VPC or subnet |
+| Subnet | A smaller network created inside a VPC |
+| Public Subnet | A subnet configured with a route to an Internet Gateway |
+| Private Subnet | A subnet without a direct route to an Internet Gateway |
+| Internet Gateway (IGW) | Enables communication between a VPC and the internet when routing and security rules permit it |
+| Route Table | Contains rules that determine where network traffic is directed |
+
+---
+
+##  Step-by-Step Procedure
+
+### Step 1: Open AWS Management Console and Navigate to VPC
+1. Open a web browser and visit the AWS Management Console.
+2. Log in using your AWS account credentials.
+3. Enter **VPC** in the search bar and select the VPC service.
+4. Open the VPC Dashboard.
+5. Select **Your VPCs** from the left-side navigation panel.
+6. Click **Create VPC**.
+
+### Step 2: Configure and Create a VPC
+1. On the Create VPC page, select **VPC only**.
+2. Enter a suitable name for the VPC.
+3. Specify the IPv4 CIDR block to define the network address range.
+4. Keep the tenancy setting as **Default**.
+5. Review the configuration and click **Create VPC**.
+
+### Step 3: Create an Internet Gateway
+1. Navigate to **Internet Gateways** in the VPC Dashboard.
+2. Click **Create Internet Gateway**.
+3. Enter a suitable name.
+4. Review the configuration and click **Create Internet Gateway**.
+
+### Step 4: Attach the Internet Gateway to the VPC
+1. Select the newly created Internet Gateway.
+2. Open the **Actions** menu and select **Attach to a VPC**.
+3. Choose the VPC created earlier.
+4. Click **Attach Internet Gateway**.
+5. Verify that the attachment status is successful.
+
+### Step 5: Create a Subnet
+1. Navigate to **Subnets** in the VPC Dashboard.
+2. Click **Create subnet**.
+3. Select the previously created VPC.
+4. Enter a suitable subnet name.
+5. Select the required Availability Zone.
+6. Enter the IPv4 subnet CIDR block.
+7. Review the configuration and click **Create subnet**.
+
+### Step 6: Verify the Created Subnet
+1. Open the Subnets section and locate the new subnet.
+2. Verify its subnet ID, associated VPC, Availability Zone, and IPv4 CIDR block.
+3. Check the subnet status.
+
+### Step 7: Create a Route Table
+1. Navigate to **Route Tables** in the VPC Dashboard.
+2. Click **Create route table**.
+3. Enter a suitable name and select the VPC created earlier.
+4. Review the configuration and click **Create route table**.
+
+### Step 8: Add an Internet Route
+1. Select the newly created route table and open the **Routes** tab.
+2. Click **Edit routes**, then **Add route**.
+3. Enter `0.0.0.0/0` as the destination.
+4. Select **Internet Gateway** as the target and choose the Internet Gateway created earlier.
+5. Click **Save changes**.
+
+### Step 9: Associate the Route Table with the Subnet
+1. Select the route table and open the **Subnet associations** tab.
+2. Click **Edit subnet associations**.
+3. Select the subnet created earlier.
+4. Click **Save associations**.
+5. Verify that the subnet appears under explicit subnet associations.
+
+### Step 10: Launch an EC2 Instance in the Created VPC
+1. Navigate to the **EC2** service and open the EC2 Dashboard.
+2. Select **Launch instance**.
+3. Enter a suitable name for the instance.
+4. Select an AMI, such as Amazon Linux.
+5. Choose the required instance type.
+6. Select or create a key pair for secure access.
+7. Under **Network settings**, select the VPC and subnet created earlier.
+8. Review the security group settings and verify the configuration.
+9. Click **Launch instance**.
+
+### Step 11: Connect to the EC2 Instance Using SSH
+Connect to the instance from your terminal to verify network connectivity:
+
+```bash
+ssh -i "your-key.pem" ec2-user@<public-ip-address>
+```
+
+![SSH Connection](screenshots/ssh.png)
+
+---
+
+##  Result
+
+The Virtual Private Cloud was successfully created and configured using the AWS Management Console. The following activities were completed:
+
+1. Created a VPC with the required IPv4 CIDR block
+2. Created an Internet Gateway and attached it to the VPC
+3. Created and configured a subnet
+4. Created a Route Table
+5. Added a default route (`0.0.0.0/0`) pointing to the Internet Gateway
+6. Associated the route table with the subnet
+7. Launched an EC2 instance inside the configured VPC and subnet
+8. Successfully connected to the EC2 instance using SSH
+
+---
+
+##  Conclusion
+
+In this practical, I learned how to create and configure a Virtual Private Cloud using the AWS Management Console. I saw how important components like subnets, Internet Gateways, and Route Tables are for building and managing network connectivity in the cloud.
+
+I also learned how to set up a route table, associate it with a subnet, and launch an EC2 instance inside the VPC I had created. To finish, I connected to the instance over SSH and confirmed that I could access it.
+
+Overall, this experiment gave me hands-on experience with AWS networking, IP address management, internet connectivity, and deploying cloud infrastructure. It also helped me understand how the different networking components work together to keep cloud resources connected and secure.
+
+---
+
+## Tools Used
+- AWS Management Console
+- Amazon VPC
+- Amazon EC2
+- SSH
