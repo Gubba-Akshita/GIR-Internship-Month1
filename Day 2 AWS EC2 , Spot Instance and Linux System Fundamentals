@@ -1,6 +1,6 @@
-# Day 2 AWS EC2 , Spot Instance and Linux System Fundamentals
+#Day 2 AWS EC2 , Spot Instance and Linux System Fundamentals**
 
-## AWS EC2
+##AWS EC2
 
 ###What is EC2?
 It is a service provided by AWS that allows us to create and use virtual computers (servers) in the cloud.
