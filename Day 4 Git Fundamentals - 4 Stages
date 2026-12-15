@@ -1,0 +1,249 @@
+# Day 4 – Version Control and Git Fundamentals
+
+**Submitted By:** G. Akshita
+**Roll Number:** STU-00080
+
+---
+
+## Abstract
+
+Day 4 focused on understanding version control systems and the basics of Git. I learned why version control is needed in software development, the difference between centralized and distributed systems, what a Git repository is, and how Git differs from GitHub.
+
+The session covered the four stages of Git, the file states, branches, merge conflicts, pull requests and the four branching strategies. In the practical part, I created a local repository, made files, staged them, committed them and checked the history.
+
+---
+
+## 1. Objective
+
+To understand what version control is, why it is used and how Git tracks and manages changes in code. I also practised the basic Git commands: creating a repository, adding files and making a commit.
+
+---
+
+## 2. Version Control
+
+Version control is a system that records changes made to files over time so we can go back to any version when needed. It is mostly used for source code.
+
+### Why do we use a version control system?
+
+- **Version tracking:** every change is saved as a new version.
+- **History:** we can see who changed what, when and why.
+- **Collaboration:** many developers can work on the same project together.
+- **Branching and merging:** new features are developed separately and merged later.
+- **Recovery:** if something breaks, we can go back to a working version.
+- **Organisation:** all code and history stay in one place.
+
+---
+
+## 3. Types of Version Control Systems
+
+### 1. Centralized (CVCS)
+
+- One central server stores the main code.
+- All developers (1, 2, 3) connect to this server.
+- If the central server goes offline, developers cannot push code to the server.
+- It is a single point of failure.
+
+### 2. Distributed (DVCS)
+
+- There is a shared remote repository, and every developer also gets a local repository.
+- Everyone gets an exact copy of the main code, and the history is also maintained.
+- Developers can work offline and push later.
+- Git is a distributed version control system.
+
+| Point | Centralized (CVCS) | Distributed (DVCS) |
+|---|---|---|
+| Code storage | Only on the central server | Full copy with every developer |
+| Server offline | Developers cannot push code | Can still work locally |
+| History | On the central server | In every local repository |
+| Risk | Single point of failure | Much lower risk |
+
+---
+
+## 4. Introduction to Git
+
+### What is Git?
+
+Git is an open-source distributed version control system used to track changes in files and coordinate work between developers.
+
+### What is a repository (repo)?
+
+A repository is a storage place for a project. It contains the project files and the complete history of changes. Running `git init` creates a hidden `.git` folder, which makes the folder a repository. A repo can be **local** (our computer) or **remote** (for example GitHub).
+
+### Git vs GitHub
+
+| Point | Git | GitHub |
+|---|---|---|
+| What it is | Version control tool | Online platform for hosting Git repositories |
+| Where it works | On our local system | On the internet (cloud) |
+| Purpose | Tracks changes and keeps history | Stores remote repos, helps collaboration (PRs, reviews) |
+| Internet | Not required for most operations | Required |
+
+Git is the tool, and GitHub is the place where we store and share the repositories.
+
+---
+
+## 5. Four Stages of Git
+
+The first three stages are done **locally**. The last stage is in the **remote repo**.
+
+1. **Working Directory:** where we create, edit and delete files.
+2. **Staging Area:** where we select the content to include in the next commit.
+3. **Local Repository:** the commit is saved in the local Git history.
+4. **Remote Repository:** the commits are pushed to a server such as GitHub.
+
+```
+Working Dir --(git add)--> Staging --(git commit)--> Local Repo --(git push)--> Remote Repo
+```
+
+---
+
+## 6. File States
+
+| State | Meaning |
+|---|---|
+| Untracked | A new file which Git is not tracking |
+| Modified | A tracked file that is changed but not staged |
+| Staged | A selected version of the file is ready for the next commit |
+| Committed | Saved in the local Git history |
+
+---
+
+## 7. Practical: Basic Git Commands
+
+### A. Creating a project folder and initialising Git
+
+```bash
+mkdir git-demo
+cd git-demo
+git init
+ls -la
+git status
+```
+
+- `mkdir git-demo` creates a new folder and `cd git-demo` moves into it.
+- **`git init`** initialises an empty Git repository and creates the hidden `.git` folder.
+- `ls -la` lists all files including hidden ones, so we can see `.git`.
+- **`git status`** shows the current state of the repository.
+
+
+### B. Creating a file and adding it to the staging area
+
+```bash
+echo "welcome to my web" > index.html
+cat index.html
+git status
+git add index.html
+git status
+```
+
+- `echo "..." > index.html` creates the file and writes text into it. `>` **overwrites** the old content.
+- `cat index.html` displays the content.
+- The first `git status` shows `index.html` as **untracked**.
+- **`git add index.html`** moves it to the staging area.
+- The second `git status` shows it under *Changes to be committed* (staged).
+
+
+### C. Creating more files
+
+```bash
+echo "welcome to dashboard" > dash.html
+echo "please login" > login.html
+ls
+git status
+```
+
+- `index.html` is staged, but `dash.html` and `login.html` are untracked because we have not added them yet.
+- Git tracks each file separately, and only added files go into the commit.
+
+
+### D. Modifying a file and staging all files
+
+```bash
+echo "welcome to my web & i am changing" >> index.html
+cat index.html
+git status
+git add index.html
+git status
+git add .
+git status
+```
+
+- `>>` **appends** text to the end of the file without deleting the old content.
+- `git status` now shows `index.html` as both **staged** (old version) and **modified** (new change). The staging area keeps the version from the time of `git add`.
+- `git add index.html` stages the latest version.
+- **`git add .`** adds all new and modified files in one command.
+
+
+### E. Committing and viewing history
+
+```bash
+git commit -m "initial commit"
+git branch -M main
+git log --oneline
+```
+
+- **`git commit -m "initial commit"`** saves the staged files in the local repo. `-m` lets us write the message in the same command.
+- **`git branch -M main`** renames the current branch to `main`.
+- **`git log --oneline`** shows the history in short form: one line per commit with the short ID and message.
+
+
+### Summary of important commands
+
+| Command | Purpose |
+|---|---|
+| `git init` | Creates a new Git repository |
+| `git status` | Shows the state of files |
+| `git add <file>` | Stages a particular file |
+| `git add .` | Stages all changed and new files |
+| `git commit -m "message"` | Saves staged changes in the local repo |
+| `git branch -M main` | Renames the current branch to main |
+| `git log --oneline` | Shows commit history in short form |
+
+---
+
+## 8. Concepts of Git Branch
+
+### What is a branch?
+
+A branch is an independent line of development. We can add features or fix bugs without affecting the main code, and merge the branch back when the work is done.
+
+### Merge conflict
+
+A merge conflict happens when the **same parameter/line is different in two branches**. Git cannot decide which one to keep, so we have to **manually set a value**, then add and commit the file.
+
+### Pull Request (PR)
+
+A PR is a request to **merge changes from one branch to another**, so others can review the code before it is merged. Checks run on a PR:
+
+- **CI score:** the build and tests should pass.
+- **Vulnerability checks:** no security problems in the new code.
+
+---
+
+## 9. Branching Strategies
+
+A branching strategy is a **set of rules that define how developers create, merge and delete branches in a Git repo**. There are 4 strategies:
+
+1. **Git Flow:** uses `main` and `develop`, plus feature, release and hotfix branches. Good for planned releases, but complex.
+2. **GitHub Flow:** one `main` branch, with short-lived feature branches and pull requests. Good for frequent deployments.
+3. **GitLab Flow:** like GitHub Flow but with environment branches: **development → staging → production**.
+4. **Trunk-Based Development:** everyone works on a single trunk with very short-lived branches. Needs good automated testing and suits CI/CD.
+
+---
+
+## 10. Learning Outcomes
+
+- Understood what version control is and why it is used.
+- Differentiated between centralized and distributed systems.
+- Understood what Git and a repo are, and the difference between Git and GitHub.
+- Understood the four stages of Git and the four file states.
+- Practised `git init`, `git status`, `git add`, `git commit`, `git branch -M main` and `git log --oneline`.
+- Understood the difference between `>` and `>>`, and between `git add <file>` and `git add .`.
+- Understood branches, merge conflicts and pull requests.
+- Learned the four branching strategies.
+
+---
+
+## 11. Conclusion
+
+This session gave me a clear understanding of version control and how Git manages code. I learned how a file moves from the working directory to the staging area, then to the local repo and finally to the remote repo. The practical helped me gain hands-on experience with the basic Git commands, which is the base for working with GitHub and CI/CD in the coming sessions.
