@@ -1,0 +1,189 @@
+# Day 3: Creating and Managing an Amazon S3 Bucket Using AWS Management Console
+
+
+##  Abstract
+
+In this practical, I explored Amazon Web Services (AWS), a cloud computing platform that offers a wide range of services over the internet. The focus was on creating and managing a storage bucket using Amazon Simple Storage Service (S3).
+
+The main aim was to understand how cloud storage is set up and managed through the AWS Management Console, and to get comfortable with the basic operations involved in storing and accessing files in the cloud.
+
+I began by opening the Amazon S3 service and creating a bucket, where I selected the AWS Region, configured the bucket settings, and enabled encryption. I then uploaded an image file to the bucket. Along the way, I learned how to manage bucket permissions, set up object ownership, and open the uploaded file using its Object URL.
+
+Finally, I verified that the object had been uploaded correctly, and then cleaned up by deleting both the object and the S3 bucket.
+
+---
+
+##  Introduction to Amazon S3
+
+Amazon Simple Storage Service (Amazon S3) is an object storage service from AWS that lets you store, retrieve, and manage all kinds of data over the internet.
+
+S3 keeps your data in containers called buckets. Each bucket can hold many objects, such as images, documents, videos, and backup files.
+
+It offers storage that is scalable, durable, and secure. You can upload files straight from your computer and then access them through the AWS Management Console, APIs, or URLs, depending on the permissions you've set.
+
+People commonly use S3 for website hosting, application storage, backups, data sharing, and media storage.
+
+---
+
+##  Important S3 Components
+
+| Component | Description |
+| --- | --- |
+| Bucket | A container used to store objects in Amazon S3 |
+| Object | A file stored inside an S3 bucket |
+| Object Key | A unique name used to identify an object within a bucket |
+| Region | The geographical location where the bucket is created |
+| Bucket Policy | A policy used to manage access to a bucket and its objects |
+| Object Ownership | Determines ownership of objects uploaded to a bucket |
+| ACL | Access Control List used to manage permissions for buckets and objects when enabled |
+| Versioning | Maintains multiple versions of an object |
+| Encryption | Protects stored data by encrypting objects |
+| Storage Class | Defines how objects are stored based on access requirements |
+
+---
+
+## 🛠️ Step-by-Step Procedure
+
+### Part 1: Creating the Bucket
+
+#### Step 1: Login to AWS
+Log in to the AWS Management Console with your account credentials.
+
+#### Step 2: Search for S3
+1. Locate the search bar at the top of the dashboard.
+2. Type **S3** and select **Amazon S3** from the results.
+3. The Amazon S3 Dashboard will open.
+
+#### Step 3: Create a New S3 Bucket
+1. On the S3 Dashboard, click **Create bucket**.
+2. The bucket configuration page will appear.
+
+#### Step 4: Select AWS Region and Bucket Type
+1. In the **General configuration** section, select the AWS Region: **US East (N. Virginia) – us-east-1**.
+2. Under **Bucket type**, select **General purpose**.
+
+#### Step 5: Select Bucket Namespace and Enter Bucket Name
+1. Under **Bucket namespace**, select **Account regional namespace**.
+2. Enter a suitable bucket name (here, the name begins with `my-first-bucket`).
+3. AWS generates a unique suffix for the name.
+4. Verify the generated bucket name before proceeding.
+
+#### Step 6: Configure Object Ownership
+1. Locate the **Object Ownership** section.
+2. Select **ACLs disabled (recommended)**.
+3. This makes the bucket owner the owner of all uploaded objects and lets you manage permissions using bucket policies and IAM policies.
+
+#### Step 7: Configure Block Public Access Settings
+1. Locate **Block Public Access settings for this bucket**.
+2. Keep **Block all public access** enabled during the initial configuration.
+3. This prevents unwanted public access to the bucket and its objects.
+
+#### Step 8: Configure Bucket Versioning
+1. Locate the **Bucket Versioning** section.
+2. Select **Disable**.
+3. Proceed to the Tags section.
+
+#### Step 9: Configure Default Encryption
+1. Locate the **Default encryption** section.
+2. Select **Server-side encryption with Amazon S3 managed keys (SSE-S3)**.
+3. This automatically encrypts newly uploaded objects.
+
+#### Step 10: Create the Bucket
+1. Review all the selected settings.
+2. Scroll to the bottom and click **Create bucket**.
+3. A success notification will appear, and the new bucket will show up in the bucket list.
+
+
+### Part 2: Uploading an Object
+
+#### Step 11: Open the Created Bucket
+1. Go to the S3 Buckets dashboard and click the new bucket's name.
+2. The **Objects** tab will appear.
+3. Click **Upload**.
+
+#### Step 12: Select an Image File
+1. Click **Add files**.
+2. Browse to the required folder and select the image file (here, `Images.jpg`).
+3. Click **Open** to add it to the upload list.
+
+#### Step 13: Complete the Upload
+1. Verify the selected file and the destination bucket.
+2. Click **Upload**.
+3. After the upload succeeds, return to the **Objects** tab and verify the image appears in the list.
+
+### Part 3: Managing Permissions
+
+#### Step 14: Open the Permissions Tab
+1. Open the bucket and select the **Permissions** tab.
+2. Under **Block public access**, click **Edit**.
+
+#### Step 15: Modify Block Public Access Settings
+1. Update the required settings as demonstrated in the practical.
+2. Click **Save changes**.
+3. Type `confirm` in the confirmation field and click **Confirm**.
+4. A success notification will appear.
+
+#### Step 16: Modify Object Ownership
+1. In the **Permissions** tab, locate **Object Ownership** and click **Edit**.
+2. Select the ACL-enabled ownership option.
+3. Review the warning displayed by AWS and click **Save changes**.
+
+#### Step 17: Configure Access Control Lists (ACLs)
+1. Locate the **Access Control List (ACL)** section and click **Edit**.
+2. Configure the required access permissions.
+3. Review the changes and click **Save changes**.
+
+#### Step 18: Open the Uploaded Object Permissions
+1. Go to the **Objects** tab and select the uploaded image.
+2. Open the object's **Permissions** section and click **Edit** under the ACL settings.
+3. Configure the required object-level permissions.
+4. Click **Save changes**.
+
+### Part 4: Accessing the Object
+
+#### Step 19: Open Object Properties
+1. Return to the **Objects** tab and click the uploaded image.
+2. Select the **Properties** tab.
+3. Locate the **Object URL** and copy it.
+
+#### Step 20: Open the Object URL
+1. Open a new browser tab.
+2. Paste the Object URL into the address bar and press Enter.
+3. If the object is publicly accessible or the request is otherwise authorized, the image will be displayed in the browser.
+
+### Part 5: Cleanup
+
+#### Step 21: Delete the Object
+1. Return to the bucket's **Objects** tab and select the uploaded image.
+2. Click **Delete**.
+3. Review the selected object, enter the required confirmation text, and click **Delete objects**.
+4. Verify the image is no longer listed.
+
+#### Step 22: Delete the Bucket
+1. Go to the Amazon S3 Buckets dashboard and select the bucket.
+2. Click **Delete**.
+3. Enter the complete bucket name in the confirmation field.
+4. Click **Delete bucket**.
+5. Verify the bucket no longer appears in the list.
+
+---
+
+## Result
+
+The Amazon S3 bucket was successfully created using the AWS Management Console. The bucket settings, including Region, bucket type, object ownership, public access, versioning, encryption, and storage class, were configured.
+
+An image file was uploaded successfully into the bucket. Bucket permissions and object-level ACL settings were modified, and the uploaded image was accessed using its Object URL. Finally, the uploaded object and the S3 bucket were deleted successfully.
+
+---
+
+##  Conclusion
+
+Through this practical, I learned how to create and manage an Amazon S3 bucket using the AWS Management Console. I understood the process of configuring bucket settings, managing object ownership, setting permissions, enabling encryption, and uploading files into cloud storage. I also learned how to access uploaded objects through their URLs and perform deletion operations.
+
+This practical helped me understand the importance of Amazon S3 in cloud storage, data management, and secure file accessibility.
+
+---
+
+## Tools Used
+- AWS Management Console
+- Amazon S3
