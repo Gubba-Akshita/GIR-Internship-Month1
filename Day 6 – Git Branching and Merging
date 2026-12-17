@@ -1,0 +1,271 @@
+# Day 6 – Git Branching and Merging
+---
+
+## Abstract
+
+Day 6 was about Git branching and merging. I created a repository named Demo on GitHub, connected it with a local folder and pushed my commits. Then I learned how to list, create and switch branches, how to bring GitHub changes to my local system with `git pull`, and the two types of merge in Git: fast-forward and ORT.
+
+---
+
+## 1. Objective
+
+To understand the complete Git workflow between a local repository and a remote repository (GitHub), to practise creating and switching branches, and to understand how the changes of one branch are merged into another.
+
+---
+
+## 2. Setting Up the Demo Repository
+
+1. Created a repository on GitHub with the name **Demo**.
+2. Created a folder on my system with the same name, **Demo**.
+3. Opened the folder in Git Bash: right click → *Show more options* → *Open Git Bash here*.
+---
+
+## 3. Practical: Git Workflow (Local to Remote)
+
+### A. Initialising the repository and creating files
+
+```bash
+git init
+ls -la
+echo "This is a README file" > README.md
+echo "This is a sample file" > file.txt
+ls
+git branch -M main
+```
+
+- **`git init`** creates a new local repository. `ls -la` shows the hidden `.git` folder.
+- The `echo` commands create `README.md` and `file.txt`. `>` writes the text into the file (overwrites old content).
+- **`git branch -M main`** renames the default branch from `master` to `main`.
+
+### B. Staging and committing
+
+```bash
+git status
+git add .
+git status
+git commit -m "Initial commit"
+git status
+```
+
+- The first `git status` shows both files as **untracked**.
+- **`git add .`** stages all files. `git status` now shows *Changes to be committed*.
+- **`git commit -m "Initial commit"`** saves the staged files in the local repo. After this the working tree is clean.
+
+### C. Connecting to GitHub and pushing
+
+```bash
+git remote -v
+git remote add origin https://github.com/<username>/Demo.git
+git remote -v
+git push -u origin main
+git log
+ls
+```
+
+- **`git remote -v`** shows the connected remote repositories and their URLs. The first time it shows nothing.
+- **`git remote add origin <URL>`** connects the local repo to the GitHub repo. `origin` is the short name for the remote URL.
+- **`git push -u origin main`** uploads the local `main` branch to GitHub. `-u` sets the upstream, so next time only `git push` is needed.
+- My first attempt `git push -u origin` did not work because the branch name was missing.
+
+### D. Making another change and pushing it
+
+```bash
+echo "This is Line 2" >> file.txt
+cat file.txt
+git status
+git add file.txt
+git status
+git commit -m "Added new line"
+git status
+git push -u origin main
+git log
+```
+
+- `>>` **appends** the new line without deleting the old one.
+- `git status` shows `file.txt` as modified, then staged, then clean after the commit.
+- `git log` now shows two commits: *Initial commit* and *Added new line*.
+---
+
+## 4. Git Branching
+
+A branch is a separate line of development. A new branch starts from the current commit of the branch we were on, and new commits in it do not affect the other branch.
+
+| Command | Purpose |
+|---|---|
+| `git branch` | Lists the branches of the local repo |
+| `git branch -a` | Lists all branches, local and remote |
+| `git branch <branchname>` | Creates a new branch (e.g. `git branch dev`) |
+| `git checkout <branchname>` | Switches to the branch (e.g. `git checkout dev`) |
+| `git switch <branchname>` | Also switches branch (newer and simpler), e.g. `git switch main` |
+
+### E. Creating a branch and switching to it
+
+```bash
+git branch
+git branch -a
+git branch dev
+git checkout dev
+ls
+git log
+```
+
+- **`git branch dev`** creates the `dev` branch, but we are still on `main`.
+- **`git checkout dev`** moves us to `dev`.
+- `ls` shows that the files of `main` are also present in `dev`, because `dev` was created from `main`.
+- `git log` shows the same commits as `main`.
+
+### F. Making a commit in the dev branch
+
+```bash
+nano greetings.txt
+git status
+git add greetings.txt
+git commit -m "Added new file"
+git log
+git switch main
+git log
+ls
+git switch dev
+git push -u origin dev
+```
+
+- **`nano greetings.txt`** opens the nano editor. I typed `hello world!`, saved with `Ctrl + O`, `Enter`, and exited with `Ctrl + X`.
+- In `dev`, `git log` shows a total of **3 commits**.
+- After `git switch main`, `git log` shows only **2 commits** and `ls` shows **no `greetings.txt`** in main.
+- **`git push -u origin dev`** pushes the `dev` branch to GitHub.
+
+> **Important:** the changes made in `main` are present in `dev`, but not vice versa. `dev` was created from `main`, so it has all the commits of `main` plus its own extra commit.
+---
+
+## 5. git pull and git clone
+
+| Command | Meaning |
+|---|---|
+| `git pull` | Pulls the changes made in the remote repo into our local repo |
+| `git clone` | Copies someone else's (remote) repo to our device so we can work on it |
+
+### G. Getting changes made on GitHub
+
+1. On GitHub, I created a new file `develop.txt` in the `dev` branch, wrote some content and committed it.
+2. In Git Bash, `ls` in `dev` did **not** show `develop.txt`, and it was not in `main` either, because the file exists only on GitHub.
+3. After `git pull`, `ls` shows `develop.txt`.
+
+```bash
+git checkout dev
+ls
+git pull
+ls
+```
+
+Changes made on GitHub do not come to our local system automatically. We have to pull them.
+---
+
+## 6. Merging
+
+Merging means combining the commits of one branch into another. Before merging I compared the branches:
+
+```bash
+git log --oneline
+git checkout main
+git log --oneline
+```
+
+`git log --oneline` shows only the important information: one line per commit with the short ID and message.
+
+Example: `main` has commits 1 and 2, `dev` has commits 1, 2, 3 and 4. We want to bring C3 and C4 into `main`.
+
+```
+main:  C1 -- C2
+dev:   C1 -- C2 -- C3 -- C4
+```
+
+**Types of merge:** (1) Fast-forward, (2) ORT.
+
+### 6.1 Fast-forward merge
+
+It happens when `main` has **no new commits** after `dev` was created. Git just moves the `main` pointer forward to the latest commit of `dev`.
+
+```
+Before:
+main:  C1 -- C2
+dev:   C1 -- C2 -- C3 -- C4
+
+After merging dev into main:
+main:  C1 -- C2 -- C3 -- C4
+```
+
+- The history stays a straight line.
+- No new commit and no merge message are needed.
+
+### 6.2 ORT merge
+
+It happens when **both branches have new commits**. For example, before merging C3 and C4, we made commit C5 in `main`.
+
+```
+Before:
+main:  C1 -- C2 -- C5
+dev:   C1 -- C2 -- C3 -- C4
+
+After merging dev into main:
+main:  C1 -- C2 -- C5 -- C3 -- C4 -- C6
+```
+
+- Git creates one **extra merge commit (C6)**, so we have to add a message for it.
+- ORT is the default strategy Git uses to merge two branches whose histories have separated.
+- If the same line is changed differently in both branches, a **merge conflict** occurs and we have to resolve it manually.
+
+Another example: `main` got C7 after C4, and `dev` got C5 and C6 after C4. Merging creates an extra merge commit C8.
+
+```
+main:  C1 -- C2 -- C3 -- C4 -- C7 ---------- C8 (merge commit)
+                             \              /
+dev:                          C5 -- C6 -----
+```
+
+**Command to merge:** switch to the branch that should receive the changes, then merge the other one into it.
+
+```bash
+git switch main
+git merge dev
+```
+| Point | Fast-forward | ORT |
+|---|---|---|
+| When it happens | `main` has no new commits | Both `main` and `dev` have new commits |
+| Merge commit | Not created | Created (extra commit with a message) |
+| History | Straight line | Both lines of work join at the merge commit |
+| Conflicts | Not possible | Possible if the same line is changed in both |
+
+---
+
+## 7. Summary of Important Commands
+
+| Command | Purpose |
+|---|---|
+| `git remote -v` | Shows the connected remote repositories |
+| `git remote add origin <URL>` | Connects the local repo to a remote repo |
+| `git push -u origin main` | Pushes `main` to GitHub and sets the upstream |
+| `git pull` | Brings remote changes into the local repo |
+| `git clone <URL>` | Copies a remote repo to our device |
+| `git branch` / `git branch -a` | Lists local branches / all branches |
+| `git branch <name>` | Creates a new branch |
+| `git checkout <name>` / `git switch <name>` | Switches to another branch |
+| `git log --oneline` | Shows the history in short form |
+| `git merge <branch>` | Merges the given branch into the current branch |
+
+---
+
+## 8. Learning Outcomes
+
+- Connected a local repo with a GitHub repo and pushed code using `git push -u origin main`.
+- Listed, created and switched branches using `git branch`, `git checkout` and `git switch`.
+- Understood that commits in one branch are not visible in another until they are merged.
+- Understood that a new branch has all the commits of the branch it was created from, but not the other way round.
+- Understood the difference between `git pull` and `git clone`.
+- Used `git log --oneline` to view the history in a short form.
+- Understood fast-forward and ORT merges, and why ORT creates an extra merge commit.
+
+---
+
+## 9. Conclusion
+
+This session helped me understand how Git works between the local system and GitHub, and how branches let us work on new changes safely without disturbing the main code. I learned how to create and switch branches, pull changes from GitHub, and merge one branch into another using fast-forward or ORT merges. This is the base for working with pull requests and merge conflicts in a team.
